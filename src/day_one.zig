@@ -9,7 +9,7 @@ fn lessThan(_: void, a: Dict, b: Dict) bool {
     return a.count > b.count;
 }
 
-fn solve(alloc: std.mem.Allocator, data: []const u8) !struct { part1: u64, part2: u64 } {
+pub fn solve(alloc: std.mem.Allocator, data: []const u8) !struct { part1: u64, part2: u64 } {
     var counts = std.AutoHashMap(u64, usize).init(alloc);
     defer counts.deinit();
 

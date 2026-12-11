@@ -23,7 +23,6 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_test = b.addRunArtifact(tests);
-    run_test.has_side_effects = true;
 
     b.installArtifact(exe);
 
@@ -36,7 +35,4 @@ pub fn build(b: *std.Build) void {
 
     run_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
 }

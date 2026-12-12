@@ -39,7 +39,7 @@ pub fn main(init: std.process.Init) !void {
     std.debug.print("\n** DAY 3 **\n", .{});
     std.debug.print("Day Three Part 1: {any}\n", .{three_ans.part1});
     std.debug.print("Day Three Part 2: {any}\n", .{three_ans.part2});
-    
+
     // day four
     const four_ans = try Four.solve(alloc, four_input);
     std.debug.print("\n** DAY 4 **\n", .{});
@@ -72,10 +72,7 @@ test "Advent of Code Test Suite" {
     };
 
     const test_suite = [_]TestEntry{
-        .{ .name = "Day 1", .testy = tests.one },
-        .{ .name = "Day 2", .testy = tests.two },
-        .{ .name = "Day 3", .testy = tests.three },
-        .{ .name = "Day 4", .testy = tests.four},
+        .{ .name = "Advent of Code", .testy = tests.all },
     };
 
     var passed: usize = 0;
@@ -91,8 +88,8 @@ test "Advent of Code Test Suite" {
         }
     }
 
-    std.debug.print("\n=========================================================\n", .{});
-    std.debug.print("{s}Passed: {d}{s} | {s}Failed: {d}{s}\n", .{ green, passed, reset, red, failed, reset });
+    // std.debug.print("\n=========================================================\n", .{});
+    // std.debug.print("{s}Passed: {d}{s} | {s}Failed: {d}{s}\n", .{ green, passed, reset, red, failed, reset });
 
-    std.debug.print("\n=========================================================\n", .{});
+    // std.debug.print("\n=========================================================\n", .{});
 }

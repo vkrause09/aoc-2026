@@ -23,6 +23,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_test = b.addRunArtifact(tests);
+    run_test.stdio = .inherit;
 
     b.installArtifact(exe);
 

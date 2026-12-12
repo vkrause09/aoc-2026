@@ -3,6 +3,7 @@ const std = @import("std");
 const One = @import("day_one.zig");
 const Two = @import("day_two.zig");
 const Three = @import("day_three.zig");
+const Four = @import("day_four.zig");
 
 pub fn one() !void {
     const sample = "57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76";
@@ -240,4 +241,48 @@ pub fn three() !void {
     //contain 5 and 196
     try std.testing.expectEqual(@as(u64, 5), res17.part2);
     try std.testing.expectEqual(@as(u64, 196), res18.part2);
+}
+
+pub fn four() !void {
+    // part 1
+    const sample1 = "o??v???y";
+    const sample2 = "??bg?v??";
+    const sample3 = "??b?????";
+    const sample4 = "????????";
+    const sample5 = "rgbrgbrgbr";
+    const sample6 = "?rv";
+    
+    // part 2
+    const sample7 = 
+        \\rro??
+        \\?g
+        \\?g???
+        \\??r?????
+        \\??g?
+        \\??
+        \\yy?v?o
+        \\???v
+        \\b?g??
+        \\?y??v?or
+        \\????r?o
+        \\??
+        \\?????
+        \\?r??v?r
+    ;
+
+    const res1 = try Four.solve(std.testing.allocator, sample1);
+    const res2 = try Four.solve(std.testing.allocator, sample2);
+    const res3 = try Four.solve(std.testing.allocator, sample3);
+    const res4 = try Four.solve(std.testing.allocator, sample4);
+    const res5 = try Four.solve(std.testing.allocator, sample5);
+    const res6 = try Four.solve(std.testing.allocator, sample6);
+    const res7 = try Four.solve(std.testing.allocator, sample7);
+
+    try std.testing.expectEqual(@as(u64, 5), res1.part1);
+    try std.testing.expectEqual(@as(u64, 4), res2.part1);
+    try std.testing.expectEqual(@as(u64, 1), res3.part1);
+    try std.testing.expectEqual(@as(u64, 1), res4.part1);
+    try std.testing.expectEqual(@as(u64, 3), res5.part1);
+    try std.testing.expectEqual(@as(u64, 2), res6.part1);
+    try std.testing.expectEqual(@as(u64, 16), res7.part2);
 }

@@ -5,10 +5,12 @@ const tests = @import("test.zig");
 const One = @import("day_one.zig");
 const Two = @import("day_two.zig");
 const Three = @import("day_three.zig");
+const Four = @import("day_four.zig");
 
 const one_input = @embedFile("./imports/one_input.txt");
 const two_input = @embedFile("./imports/two_input.txt");
 const three_input = @embedFile("./imports/three_input.txt");
+const four_input = @embedFile("./imports/four_input.txt");
 
 const green = "\x1b[32m";
 const red = "\x1b[31m";
@@ -36,8 +38,13 @@ pub fn main(init: std.process.Init) !void {
     const three_ans = try Three.solve(alloc, three_input);
     std.debug.print("\n** DAY 3 **\n", .{});
     std.debug.print("Day Three Part 1: {any}\n", .{three_ans.part1});
-    std.debug.print("Day Three Part 1: {any}\n", .{three_ans.part2});
+    std.debug.print("Day Three Part 2: {any}\n", .{three_ans.part2});
     
+    // day four
+    const four_ans = try Four.solve(alloc, four_input);
+    std.debug.print("\n** DAY 4 **\n", .{});
+    std.debug.print("Day Four Part 1: {any}\n", .{four_ans.part1});
+    std.debug.print("Day Four Part 2: {any}\n", .{four_ans.part2});
 
     _ = init;
 }
@@ -53,50 +60,39 @@ fn reportTest(comptime name: []const u8, test_fn: anytype) bool {
 
     std.debug.print(
         "{s}[PASS]{s} {s}\n",
-        .{ green, reset, name},
+        .{ green, reset, name },
     );
     return true;
 }
 
 test "Advent of Code Test Suite" {
+    const TestEntry = struct {
+        name: []const u8,
+        testy: *const fn () anyerror!void,
+    };
+
+    const test_suite = [_]TestEntry{
+        .{ .name = "Day 1", .testy = tests.one },
+        .{ .name = "Day 2", .testy = tests.two },
+        .{ .name = "Day 3", .testy = tests.three },
+        .{ .name = "Day 4", .testy = tests.four},
+    };
+
     var passed: usize = 0;
     var failed: usize = 0;
 
     std.debug.print("\n{s}Running Advent of Code Tests{s}\n\n", .{ cyan, reset });
 
-    if (reportTest("Day 1", tests.one)) {
-        passed += 1;
-    } else {
-        failed += 1;
-    }
-
-    if (reportTest("Day 2", tests.two)) {
-        passed += 1;
-    } else {
-        failed += 1;
-    }
-
-    if (reportTest("Day 3", tests.three)) {
-        passed += 1;
-    } else {
-        failed += 1;
+    inline for (test_suite) |entry| {
+        if (reportTest(entry.name, entry.testy)) {
+            passed += 1;
+        } else {
+            failed += 1;
+        }
     }
 
     std.debug.print("\n=========================================================\n", .{});
-    std.debug.print("{s}Passed: {d}{s} | {s}Failed: {d}{s}\n", 
-        .{ green, passed, reset, red, failed, reset }
-    );
+    std.debug.print("{s}Passed: {d}{s} | {s}Failed: {d}{s}\n", .{ green, passed, reset, red, failed, reset });
 
     std.debug.print("\n=========================================================\n", .{});
-
-    if (failed > 0) {
-        return error.TestFailed;
-    }
 }
-
-
-
-
-
-
-

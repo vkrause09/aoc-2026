@@ -7,6 +7,7 @@ const Two = @import("day_two.zig");
 const Three = @import("day_three.zig");
 const Four = @import("day_four.zig");
 const Five = @import("day_five.zig");
+const Six = @import("day_six.zig");
 
 const TestCase = struct {
     name: []const u8,
@@ -21,6 +22,7 @@ const TestData = struct {
     day_three: []const TestCase,
     day_four: []const TestCase,
     day_five: []const TestCase,
+    day_six: []const TestCase,
 };
 
 const Color = struct {
@@ -128,18 +130,21 @@ pub fn all() !void {
     const day_three = try runTests("Day 3", parsed.value.day_three, Three.solve);
     const day_four = try runTests("Day 4", parsed.value.day_four, Four.solve);
     const day_five = try runTests("Day 5", parsed.value.day_five, Five.solve);
+    const day_six = try runTests("Day 6", parsed.value.day_six, Six.solve);
 
     passed += day_one.passed
         + day_two.passed
         + day_three.passed
         + day_four.passed
         + day_five.passed
+        + day_six.passed
         ;
     failed += day_one.failed
         + day_two.failed
         + day_three.failed
         + day_four.failed
         + day_five.failed
+        + day_six.failed
         ;
 
     std.debug.print(

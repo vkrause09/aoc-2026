@@ -7,12 +7,14 @@ const Two = @import("day_two.zig");
 const Three = @import("day_three.zig");
 const Four = @import("day_four.zig");
 const Five = @import("day_five.zig");
+const Six = @import("day_six.zig");
 
 const one_input = @embedFile("./imports/one_input.txt");
 const two_input = @embedFile("./imports/two_input.txt");
 const three_input = @embedFile("./imports/three_input.txt");
 const four_input = @embedFile("./imports/four_input.txt");
 const five_input = @embedFile("./imports/five_input.txt");
+const six_input = @embedFile("./imports/six_input.txt");
 
 const green = "\x1b[32m";
 const red = "\x1b[31m";
@@ -54,6 +56,11 @@ pub fn main(init: std.process.Init) !void {
     std.debug.print("Day Five Part 1: {any}\n", .{five_ans.part1});
     std.debug.print("Day Five Part 2: {any}\n", .{five_ans.part2});
 
+    // day six
+    const six_ans = try Six.solve(alloc, six_input);
+    std.debug.print("\n** DAY 6 **\n", .{});
+    std.debug.print("Day Six Part 1: {any}\n", .{six_ans.part1});
+    std.debug.print("Day Six Part 2: ", .{});
     _ = init;
 }
 
@@ -95,9 +102,4 @@ test "Advent of Code Test Suite" {
             failed += 1;
         }
     }
-
-    // std.debug.print("\n=========================================================\n", .{});
-    // std.debug.print("{s}Passed: {d}{s} | {s}Failed: {d}{s}\n", .{ green, passed, reset, red, failed, reset });
-
-    // std.debug.print("\n=========================================================\n", .{});
 }

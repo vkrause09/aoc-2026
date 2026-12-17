@@ -1,8 +1,19 @@
 const std = @import("std");
 
-pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct { part1: u64, part2: u64 } {
+const Coordinate = struct {
+    x: u64,
+    y: u64,
+};
+
+pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct {
+    part1: u64,
+    part2: Coordinate,
+} {
     var part1: u64 = 0;
-    var part2: u64 = 0;
+    var part2: Coordinate = .{
+        .x = 0,
+        .y = 0,
+    };
 
     var graph = std.AutoHashMap(u64, std.ArrayList(u64)).init(alloc);
     defer {
@@ -115,8 +126,6 @@ pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct { part1: u64, 
         }
     }
 
-    std.debug.print("Corners: {any}\n", .{corners.items});
-
     var distances = std.AutoHashMap(u64, u64).init(alloc);
     defer distances.deinit();
     var queue: std.ArrayList(u64) = .empty;
@@ -213,11 +222,6 @@ pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct { part1: u64, 
 
     for (corners.items) |corner| {
         if (corner == first_corner) continue;
-
-        std.debug.print(
-            "Corner {d}: distance {d}\n",
-            .{ corner, corner_distances.get(corner).? },
-        );
     }
 
     var second_corner: u64 = 0;
@@ -233,11 +237,6 @@ pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct { part1: u64, 
             second_corner = corner;
         }
     }
-
-    std.debug.print(
-        "Using corners {d} and {d}; side length: {d}\n",
-        .{ first_corner, second_corner, side_length },
-    );
 
     var second_corner_distances = std.AutoHashMap(u64, u64).init(alloc);
     defer second_corner_distances.deinit();
@@ -287,13 +286,10 @@ pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct { part1: u64, 
         const final_y = @as(i64, @intCast(rotated_y)) + offset_y;
 
         if (key.* == 2026) {
-            std.debug.print("\n\nDay 6 Part 2 answer: ({d}, {d})\n", .{
-                final_x, final_y,
-            });
+            part2 = .{ .x = @intCast(final_x), .y = @intCast(final_y) };
         }
     }
 
-    part2 = 0;
     return .{
         .part1 = part1,
         .part2 = part2,

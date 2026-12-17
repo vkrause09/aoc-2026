@@ -8,6 +8,7 @@ const Three = @import("day_three.zig");
 const Four = @import("day_four.zig");
 const Five = @import("day_five.zig");
 const Six = @import("day_six.zig");
+const Seven = @import("day_seven.zig");
 
 const one_input = @embedFile("./imports/one_input.txt");
 const two_input = @embedFile("./imports/two_input.txt");
@@ -15,6 +16,7 @@ const three_input = @embedFile("./imports/three_input.txt");
 const four_input = @embedFile("./imports/four_input.txt");
 const five_input = @embedFile("./imports/five_input.txt");
 const six_input = @embedFile("./imports/six_input.txt");
+const seven_input = @embedFile("./imports/seven_input.txt");
 
 const green = "\x1b[32m";
 const red = "\x1b[31m";
@@ -60,7 +62,14 @@ pub fn main(init: std.process.Init) !void {
     const six_ans = try Six.solve(alloc, six_input);
     std.debug.print("\n** DAY 6 **\n", .{});
     std.debug.print("Day Six Part 1: {any}\n", .{six_ans.part1});
-    std.debug.print("Day Six Part 2: ", .{});
+    std.debug.print("Day Six Part 2: {d},{d}\n", .{six_ans.part2.x, six_ans.part2.y});
+    _ = init;
+
+    // day seven
+    const seven_ans = try Seven.solve(alloc, seven_input);
+    std.debug.print("\n** DAY 7 **\n", .{});
+    std.debug.print("Day Seven Part 1: {d},{d}\n", .{seven_ans.part1.x, seven_ans.part1.y});
+    std.debug.print("Day Seven Part 2: {d},{d}\n", .{seven_ans.part2.x, seven_ans.part2.y});
     _ = init;
 }
 

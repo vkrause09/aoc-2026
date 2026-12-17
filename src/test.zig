@@ -8,12 +8,13 @@ const Three = @import("day_three.zig");
 const Four = @import("day_four.zig");
 const Five = @import("day_five.zig");
 const Six = @import("day_six.zig");
+const Seven = @import("day_seven.zig");
 
 const TestCase = struct {
     name: []const u8,
     input: []const u8,
-    expected_part1: ?u64 = null,
-    expected_part2: ?u64 = null,
+    expected_part1: ?std.json.Value = null,
+    expected_part2: ?std.json.Value = null,
 };
 
 const TestData = struct {
@@ -23,6 +24,7 @@ const TestData = struct {
     day_four: []const TestCase,
     day_five: []const TestCase,
     day_six: []const TestCase,
+    day_seven: []const TestCase,
 };
 
 const Color = struct {
@@ -42,6 +44,38 @@ fn loadTestData(allocator: std.mem.Allocator) !std.json.Parsed(TestData) {
     );
 }
 
+fn matchesJson(comptime T: type, actual: T, expected: std.json.Value) bool {
+    switch (@typeInfo(T)) {
+        .int, .comptime_int => {
+            return switch (expected) {
+                .integer => |value| actual == value,
+                else => false,
+            };
+        },
+        .@"struct" => |info| {
+            const object = switch (expected) {
+                .object => |value| value,
+                else => return false,
+            };
+
+            inline for (info.field_names, info.field_types) |field_name, field_type| {
+                const expected_field = object.get(field_name) orelse return false;
+
+                if (!matchesJson(
+                    field_type,
+                    @field(actual, field_name),
+                    expected_field,
+                )) {
+                    return false;
+                }
+            }
+
+            return true;
+        },
+        else => @compileError("Unsupported test answer type"),
+    }
+}
+
 fn runTests(
     day: []const u8,
     cases: []const TestCase,
@@ -56,12 +90,12 @@ fn runTests(
         const result = try solve(std.testing.allocator, case.input);
         var test_passed = true;
         var part1_fail = false;
-        var part1_expected: ?u64 = null;
+        var part1_expected: ?std.json.Value = null;
         var part2_fail = false;
-        var part2_expected: ?u64 = null;
+        var part2_expected: ?std.json.Value = null;
 
         if (case.expected_part1) |expected| {
-            if (result.part1 != expected) {
+            if (!matchesJson(@TypeOf(result.part1), result.part1, expected)) {
                 test_passed = false;
                 part1_fail = true;
                 part1_expected = expected;
@@ -69,7 +103,7 @@ fn runTests(
         }
 
         if (case.expected_part2) |expected| {
-            if (result.part2 != expected) {
+            if (!matchesJson(@TypeOf(result.part2), result.part2, expected)) {
                 test_passed = false;
                 part2_fail = true;
                 part2_expected = expected;
@@ -91,13 +125,13 @@ fn runTests(
         }
         if (part1_fail) {
             std.debug.print(
-                "           --- Part 1 - Expected: {d}, Got: {d}\n",
+                "           --- Part 1 - Expected: {any}, Got: {any}\n",
                 .{ part1_expected.?, result.part1 },
             );
         }
         if (part2_fail) {
             std.debug.print(
-                "           --- Part 2 - Expected: {d}, Got: {d}\n",
+                "           --- Part 2 - Expected: {any}, Got: {any}\n",
                 .{ part2_expected.?, result.part2 },
             );
         }
@@ -131,21 +165,10 @@ pub fn all() !void {
     const day_four = try runTests("Day 4", parsed.value.day_four, Four.solve);
     const day_five = try runTests("Day 5", parsed.value.day_five, Five.solve);
     const day_six = try runTests("Day 6", parsed.value.day_six, Six.solve);
+    const day_seven = try runTests("Day 7", parsed.value.day_seven, Seven.solve);
 
-    passed += day_one.passed
-        + day_two.passed
-        + day_three.passed
-        + day_four.passed
-        + day_five.passed
-        + day_six.passed
-        ;
-    failed += day_one.failed
-        + day_two.failed
-        + day_three.failed
-        + day_four.failed
-        + day_five.failed
-        + day_six.failed
-        ;
+    passed += day_one.passed + day_two.passed + day_three.passed + day_four.passed + day_five.passed + day_six.passed + day_seven.passed;
+    failed += day_one.failed + day_two.failed + day_three.failed + day_four.failed + day_five.failed + day_six.failed + day_seven.failed;
 
     std.debug.print(
         "\n=========================================================\n",

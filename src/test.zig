@@ -9,6 +9,7 @@ const Four = @import("day_four.zig");
 const Five = @import("day_five.zig");
 const Six = @import("day_six.zig");
 const Seven = @import("day_seven.zig");
+const Eight = @import("day_eight.zig");
 
 const TestCase = struct {
     name: []const u8,
@@ -25,6 +26,7 @@ const TestData = struct {
     day_five: []const TestCase,
     day_six: []const TestCase,
     day_seven: []const TestCase,
+    day_eight: []const TestCase,
 };
 
 const Color = struct {
@@ -51,6 +53,15 @@ fn matchesJson(comptime T: type, actual: T, expected: std.json.Value) bool {
                 .integer => |value| actual == value,
                 else => false,
             };
+        },
+        .pointer => |info| {
+            if (info.size == .slice and info.child == u8) {
+                return switch (expected) {
+                    .string => |value| std.mem.eql(u8, actual, value),
+                    else => false,
+                };
+            }
+            @compileError("Unsupported pointer type in test answer");
         },
         .@"struct" => |info| {
             const object = switch (expected) {
@@ -87,7 +98,10 @@ fn runTests(
     std.debug.print("\n{s}{s}{s}\n", .{ Color.cyan, day, Color.reset });
 
     for (cases) |case| {
-        const result = try solve(std.testing.allocator, case.input);
+        var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+        defer arena.deinit();
+        const allocator = arena.allocator();
+        const result = try solve(allocator, case.input);
         var test_passed = true;
         var part1_fail = false;
         var part1_expected: ?std.json.Value = null;
@@ -166,9 +180,10 @@ pub fn all() !void {
     const day_five = try runTests("Day 5", parsed.value.day_five, Five.solve);
     const day_six = try runTests("Day 6", parsed.value.day_six, Six.solve);
     const day_seven = try runTests("Day 7", parsed.value.day_seven, Seven.solve);
+    const day_eight = try runTests("Day 8", parsed.value.day_eight, Eight.solve);
 
-    passed += day_one.passed + day_two.passed + day_three.passed + day_four.passed + day_five.passed + day_six.passed + day_seven.passed;
-    failed += day_one.failed + day_two.failed + day_three.failed + day_four.failed + day_five.failed + day_six.failed + day_seven.failed;
+    passed += day_one.passed + day_two.passed + day_three.passed + day_four.passed + day_five.passed + day_six.passed + day_seven.passed + day_eight.passed;
+    failed += day_one.failed + day_two.failed + day_three.failed + day_four.failed + day_five.failed + day_six.failed + day_seven.failed + day_eight.failed;
 
     std.debug.print(
         "\n=========================================================\n",

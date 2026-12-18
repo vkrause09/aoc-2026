@@ -212,7 +212,6 @@ pub fn solve(alloc: std.mem.Allocator, input: []const u8) !struct {
         }
     }
 
-    std.debug.print("Unique locations: {d}\n", .{names.items.len});
 
     //    while (true) {
     //        var progress = false;
